@@ -1,3 +1,4 @@
+
 import java.util.*;
 
 class DistanceVectorRouting {
@@ -7,8 +8,8 @@ class DistanceVectorRouting {
         System.out.print("Enter number of nodes: ");
         int n = sc.nextInt();
 
-        int[][] cost = new int[n][n];
-        int[][] dist = new int[n][n];
+        int cost[][] = new int[n][n];
+        int dist[][] = new int[n][n];
 
         System.out.println("Enter cost matrix (999 for no link):");
 
@@ -19,13 +20,31 @@ class DistanceVectorRouting {
             }
         }
 
-        for (int k = 0; k < n; k++) {
+        boolean changed = true;
+
+        while (changed) {
+            changed = false;
+
+            int next[][] = new int[n][n];
+
+            for (int i = 0; i < n; i++)
+                for (int j = 0; j < n; j++)
+                    next[i][j] = dist[i][j];
+
             for (int i = 0; i < n; i++) {
                 for (int j = 0; j < n; j++) {
-                    if (dist[i][k] + dist[k][j] < dist[i][j])
-                        dist[i][j] = dist[i][k] + dist[k][j];
+                    for (int k = 0; k < n; k++) {
+                        if (cost[i][k] != 999 && dist[k][j] != 999 &&
+                            cost[i][k] + dist[k][j] < next[i][j]) {
+
+                            next[i][j] = cost[i][k] + dist[k][j];
+                            changed = true;
+                        }
+                    }
                 }
             }
+
+            dist = next;
         }
 
         System.out.println("Final Distance Vector Table:");
@@ -33,6 +52,7 @@ class DistanceVectorRouting {
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++)
                 System.out.print(dist[i][j] + "\t");
+
             System.out.println();
         }
 

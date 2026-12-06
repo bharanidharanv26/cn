@@ -1,6 +1,8 @@
+
 import java.util.*;
 
 class CRC {
+
     static String crc(String s, String key) {
         char[] a = s.toCharArray();
         int n = a.length - key.length() + 1;
@@ -18,7 +20,7 @@ class CRC {
 
         String r = "";
         for (int i = n; i < a.length; i++)
-            r += a[i];
+            r = r + a[i];
 
         return r;
     }
@@ -36,11 +38,9 @@ class CRC {
         String rem = crc(code, key);
         String sent = data + rem;
 
-        System.out.println("\n--- Transmitter End ---");
         System.out.println("CRC: " + rem);
         System.out.println("Transmitted Data: " + sent);
 
-        System.out.println("\n--- Receiver End ---");
         System.out.print("Enter received data: ");
         String received = sc.next();
 

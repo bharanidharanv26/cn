@@ -1,3 +1,4 @@
+
 import java.util.*;
 
 class LinkState {
@@ -7,7 +8,7 @@ class LinkState {
         System.out.print("Enter number of routers: ");
         int n = sc.nextInt();
 
-        int[][] cost = new int[n][n];
+        int cost[][] = new int[n][n];
 
         System.out.println("Enter cost matrix (999 for no link):");
 
@@ -19,8 +20,8 @@ class LinkState {
         System.out.print("Enter source: ");
         int src = sc.nextInt();
 
-        int[] dist = new int[n];
-        boolean[] visited = new boolean[n];
+        int dist[] = new int[n];
+        boolean visited[] = new boolean[n];
 
         Arrays.fill(dist, 999);
         dist[src] = 0;
@@ -36,7 +37,8 @@ class LinkState {
             visited[u] = true;
 
             for (int i = 0; i < n; i++) {
-                if (!visited[i] && dist[u] + cost[u][i] < dist[i])
+                if (!visited[i] && cost[u][i] != 999 &&
+                    dist[u] + cost[u][i] < dist[i])
                     dist[i] = dist[u] + cost[u][i];
             }
         }
