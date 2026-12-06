@@ -1,0 +1,28 @@
+
+@echo off
+
+echo ===== 1. PING =====
+ping google.com
+
+echo.
+echo ===== 2. NETSTAT =====
+netstat -a
+
+echo.
+echo ===== 3. IPCONFIG =====
+ipconfig /all
+
+echo.
+echo ===== 4. NSLOOKUP =====
+nslookup google.com
+
+echo.
+echo ===== 5. TRACERT =====
+tracert google.com
+
+echo.
+echo ===== 6. GETMAC =====
+getmac /v
+
+echo.
+echo ===== ALL COMMANDS COMPLETED =====
