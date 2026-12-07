@@ -1,0 +1,80 @@
+EXPERIMENT 5 – Study of Network Simulator (NS2)
+UDP + CBR + NAM
+1. Simplest Tcl program
+Filename: basic.tcl
+
+set ns [new Simulator]
+
+set nf [open out.nam w]
+$ns namtrace-all $nf
+
+set n0 [$ns node]
+set n1 [$ns node]
+
+$ns duplex-link $n0 $n1 1Mb 10ms DropTail
+
+set udp [new Agent/UDP]
+$ns attach-agent $n0 $udp
+
+set null [new Agent/Null]
+$ns attach-agent $n1 $null
+
+$ns connect $udp $null
+
+set cbr [new Application/Traffic/CBR]
+$cbr set packetSize_ 500
+$cbr set interval_ 0.05
+$cbr attach-agent $udp
+
+proc finish {} {
+    global ns nf
+    $ns flush-trace
+    close $nf
+    exec nam out.nam &
+    exit 0
+}
+
+$ns at 0.5 "$cbr start"
+$ns at 4.5 "$cbr stop"
+$ns at 5.0 "finish"
+
+$ns run
+
+
+
+2. Execution commands
+Step 1 – Check NS2
+which ns
+
+
+Step 2 – Install NS2 (if not installed)
+sudo apt update
+sudo apt install ns2
+
+
+Step 3 – Create folder
+mkdir -p ~/cn_lab
+
+
+Step 4 – Enter folder
+cd ~/cn_lab
+
+
+Step 5 – Create Tcl file
+nano basic.tcl
+
+
+Paste the program and save:
+
+Ctrl + O → Enter → Ctrl + X
+
+Step 6 – Run simulation
+ns basic.tcl
+
+
+Step 7 – Check output
+ls -l out.nam
+
+
+Step 8 – Open animation
+nam out.nam

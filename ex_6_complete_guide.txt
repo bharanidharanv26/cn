@@ -1,0 +1,118 @@
+EXPERIMENT 6 – Simulation of Congestion Control Algorithms Using NS2
+TCP + FTP + CWND + Gnuplot
+1. Simplest Tcl program
+Filename: sliding.tcl
+
+set ns [new Simulator]
+
+set tr [open sliding.tr w]
+$ns trace-all $tr
+
+set cw [open cwnd.tr w]
+
+set n0 [$ns node]
+set n1 [$ns node]
+
+$ns duplex-link $n0 $n1 0.2Mb 200ms DropTail
+
+set tcp [new Agent/TCP]
+$tcp set maxcwnd_ 4
+$tcp set packetSize_ 500
+$ns attach-agent $n0 $tcp
+
+set sink [new Agent/TCPSink]
+$ns attach-agent $n1 $sink
+
+$ns connect $tcp $sink
+
+set ftp [new Application/FTP]
+$ftp attach-agent $tcp
+
+$ns at 0.1 "$ftp start"
+$ns at 3.5 "$ftp stop"
+
+proc record {} {
+    global ns tcp cw
+    puts $cw "[$ns now] [$tcp set cwnd_]"
+    $ns at [expr [$ns now]+0.1] "record"
+}
+
+$ns at 0.0 "record"
+
+proc finish {} {
+    global ns tr cw
+    $ns flush-trace
+    close $tr
+    close $cw
+    puts "Simulation finished"
+    exit 0
+}
+
+$ns at 5.0 "finish"
+$ns run
+
+
+
+2. Execution commands
+Step 1 – Check NS2
+which ns
+
+
+Step 2 – Install Gnuplot (if not installed)
+sudo apt install gnuplot
+
+
+Step 3 – Create folder
+mkdir -p ~/cn_lab
+
+
+Step 4 – Enter folder
+cd ~/cn_lab
+
+
+Step 5 – Create Tcl file
+nano sliding.tcl
+
+
+Paste the program and save:
+
+Ctrl + O → Enter → Ctrl + X
+
+Step 6 – Run simulation
+ns sliding.tcl
+
+
+Expected output:
+Simulation finished
+
+
+Step 7 – Check output files
+ls sliding.tr cwnd.tr
+
+
+Step 8 – Display congestion window
+cat cwnd.tr
+
+
+Step 9 – Generate graph
+gnuplot -e "set terminal png; set output 'cwnd.png'; set xlabel 'Time'; set ylabel 'CWND'; plot 'cwnd.tr' with lines"
+
+
+Step 10 – Open graph
+xdg-open cwnd.png
+
+
+
+Quick memorization table
+Remember	Experiment 5	Experiment 6
+File	basic.tcl	sliding.tcl
+Protocol	UDP	TCP
+Application	CBR	FTP
+Main output	out.nam	sliding.tr, cwnd.tr
+Visualization	NAM	Gnuplot
+
+My advice: First memorize the two Tcl programs. Then practise just these two main commands:
+ns basic.tcl
+
+
+ns sliding.tcl
