@@ -1,0 +1,58 @@
+EXPERIMENT NO: 7
+
+TITLE: Use a tool like Wireshark to capture packets and examine the packets.
+
+AIM:
+To capture and examine the ping and traceroute packets (PDUs) using the Wireshark network protocol analyzer.
+
+PROCEDURE / ALGORITHM:
+
+1. Open Wireshark in Ubuntu.
+2. Select the active network interface (wlp45s0).
+3. Start the packet capture.
+4. Apply the display filter "icmp".
+5. Open a new terminal and execute the ping command:
+
+   ping -c 4 www.sudo.com
+
+6. Observe the captured ICMP Echo Request and Echo Reply packets in Wireshark.
+7. Clear the "icmp" filter to display all packets.
+8. Execute the traceroute command:
+
+   traceroute www.google.com
+
+9. Observe the captured UDP and ICMP packets in Wireshark.
+10. Stop the packet capture.
+11. Save the captured packets as experiment7.pcapng.
+
+1. PING
+
+DESCRIPTION:
+
+Ping is used to check whether a host or server is reachable through a network. It sends ICMP Echo Request packets to the destination and displays the Echo Replies along with the response time.
+
+COMMAND:
+
+ping -c 4 www.sudo.com
+
+OUTPUT:
+
+Four ping packets are sent to the destination. The destination responds with ICMP Echo Reply packets if it is reachable.
+
+2. TRACEROUTE
+
+DESCRIPTION:
+
+Traceroute is used to map the path taken by packets from the source to the destination. It displays each intermediate router (hop) along with the time taken to reach it.
+
+COMMAND:
+
+traceroute www.google.com
+
+OUTPUT:
+
+The traceroute command displays the intermediate routers (hops) between the source and destination.
+
+RESULT:
+
+Thus, the ping and traceroute packets were captured and examined successfully using the Wireshark network protocol analyzer.
