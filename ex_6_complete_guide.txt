@@ -95,8 +95,7 @@ cat cwnd.tr
 
 
 Step 9 – Generate graph
-gnuplot -e "set terminal png; set output 'cwnd.png'; set xlabel 'Time'; set ylabel 'CWND'; plot 'cwnd.tr' with lines"
-
+gnuplot -e "set terminal png; set output 'cwnd.png'; plot 'cwnd.tr' with lines"
 
 Step 10 – Open graph
 xdg-open cwnd.png
